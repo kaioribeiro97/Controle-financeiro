@@ -183,10 +183,13 @@ button.chip{cursor:pointer}
 .ck{width:24px;height:24px;border-radius:7px;border:1.5px solid var(--bd);background:var(--sf);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:transparent;flex:none;padding:0}
 .ck:hover{border-color:var(--pos)}
 .ck.on{background:var(--pos);border-color:var(--pos);color:#fff}
-.pp .pa{opacity:0;transition:opacity .15s}.pp:hover .pa,.pp:focus-within .pa{opacity:1}
+.ped-r{display:grid;grid-template-columns:1fr 130px auto;gap:.4rem;margin-bottom:.4rem;align-items:center}
+.ped-h{display:grid;grid-template-columns:1fr 130px 30px;gap:.4rem;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.3rem}
+.ped-t{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;font-size:.86rem;background:var(--sf2);border:1px solid var(--bd2);border-radius:9px;padding:.5rem .7rem;margin-top:.3rem}
+.pp .pa{opacity:.55;transition:opacity .15s}.pp:hover .pa,.pp:focus-within .pa{opacity:1}
 
 /* dialog / toast */
-dialog{border:0;border-radius:16px;padding:0;width:min(520px,calc(100vw - 2rem));background:var(--sf);color:var(--tx);box-shadow:var(--shl)}
+dialog{border:0;border-radius:16px;padding:0;width:min(600px,calc(100vw - 2rem));background:var(--sf);color:var(--tx);box-shadow:var(--shl)}
 dialog::backdrop{background:rgba(10,12,16,.55);backdrop-filter:blur(2px)}
 .dlg{padding:1.3rem 1.4rem}
 .dlg-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:.2rem}
@@ -597,7 +600,7 @@ function vaq(){
       <div class="stats"><div><div class="kl">${+v.goal?'Meta':'Total esperado'}</div><b class="n">${brl(s.goal)}</b></div><div><div class="kl">Arrecadado</div><b class="n pos">${brl(s.got)}</b></div><div><div class="kl">Pendente</div><b class="n ${s.pend>0?'neg':''}">${brl(s.pend)}</b></div>${+v.quota?`<div><div class="kl">Por pessoa</div><b class="n">${brl(v.quota)}</b></div>`:''}${+v.spent?`<div><div class="kl">Gasto / Saldo</div><b class="n">${brl(v.spent)} · <span class="${s.got-v.spent<0?'neg':'pos'}">${brl(s.got-v.spent)}</span></b></div>`:''}</div>
       <div class="tb" style="margin-bottom:.5rem"><div class="seg">${[['all','Todos',s.n],['pend','Pendentes',s.n-s.np],['paid','Pagos',s.np]].map(([k,l,c])=>`<button data-vf="${v.id}:${k}" class="${f===k?'on':''}">${l}<span class="c">${c}</span></button>`).join('')}</div><input data-vs="${v.id}" value="${esc(VS[v.id]||'')}" placeholder="Buscar pessoa…" style="max-width:220px;padding:.42rem .65rem;font-size:.86rem"></div>
       <div class="inner"><div class="pl" data-vl="${v.id}">${P.map(({p,j})=>{const hide=(f==='pend'&&p.paid)||(f==='paid'&&!p.paid)||(q&&!p.name.toLowerCase().includes(q));
-        return `<div class="pp ${p.paid?'paid':''} ${hide?'hide':''}" data-nm="${esc(p.name.toLowerCase())}" data-st="${p.paid?'paid':'pend'}"><button class="ck ${p.paid?'on':''}" data-vp="${v.id}:${j}" ${v.closed?'disabled':''} aria-label="${p.paid?'Desmarcar':'Marcar'} pagamento de ${esc(p.name)}" title="${p.paid?'Pago — clique para desfazer':'Marcar como pago'}">${ic('check',15)}</button>${avatar(p.name,28)}<div class="nm"><b>${esc(p.name)}</b><small class="n">${brl(p.amount)}${p.paid&&p.date?' · pago em '+fd(p.date):''}</small></div><span class="pa"><button class="ibtn" data-vpe="${v.id}:${j}" aria-label="Editar">${ic('edit',14)}</button><button class="ibtn d" data-vpr="${v.id}:${j}" aria-label="Remover">${ic('x',14)}</button></span></div>`}).join('')||'<p class="mu">Nenhum participante ainda.</p>'}</div></div>
+        return `<div class="pp ${p.paid?'paid':''} ${hide?'hide':''}" data-nm="${esc(p.name.toLowerCase())}" data-st="${p.paid?'paid':'pend'}"><button class="ck ${p.paid?'on':''}" data-vp="${v.id}:${j}" ${v.closed?'disabled':''} aria-label="${p.paid?'Desmarcar':'Marcar'} pagamento de ${esc(p.name)}" title="${p.paid?'Pago — clique para desfazer':'Marcar como pago'}">${ic('check',15)}</button>${avatar(p.name,28)}<div class="nm"><b>${esc(p.name)}</b><small class="n"><button class="lnk" data-vpe="${v.id}:${j}" style="padding:0;font-size:inherit" title="Alterar valor">${brl(p.amount)}</button>${p.paid&&p.date?' · pago em '+fd(p.date):''}</small></div><span class="pa"><button class="ibtn" data-vpe="${v.id}:${j}" aria-label="Editar">${ic('edit',14)}</button><button class="ibtn d" data-vpr="${v.id}:${j}" aria-label="Remover">${ic('x',14)}</button></span></div>`}).join('')||'<p class="mu">Nenhum participante ainda.</p>'}</div></div>
       <div class="btns">${v.closed?'':`<button class="p" data-vadd="${v.id}">${ic('plus',15)} Adicionar pessoas</button>`}<button class="s" data-vcopy="${v.id}">${ic('copy',15)} Copiar cobrança</button><button class="s" data-vedit="${v.id}">${ic('edit',15)} Editar</button><button class="s" data-vclose="${v.id}">${ic('lock',15)} ${v.closed?'Reabrir':'Encerrar'}</button><button class="s d" data-vdel="${v.id}">${ic('trash',15)} Excluir</button></div>
     </div></div>`}).join('')+`</div>`
   :`<div class="box empty"><span class="ib">${ic('pig',20)}</span><div>${VT==='open'?'Nenhuma vaquinha ativa. Crie uma para controlar quem já pagou.':'Nenhuma vaquinha encerrada.'}</div></div>`);
@@ -605,28 +608,63 @@ function vaq(){
 const vStmt=v=>{const s=vq(v),pend=s.P.filter(p=>!p.paid),ok=s.P.filter(p=>p.paid);
   return `🐷 Vaquinha: ${v.title}\n`+(v.desc?v.desc+'\n':'')+(+v.quota?`Valor por pessoa: ${brl(v.quota)}\n`:'')+(v.deadline?`Prazo: ${fd(v.deadline)}\n`:'')+`Arrecadado: ${brl(s.got)} de ${brl(s.goal)} (${s.np}/${s.n})\n`+
   (pend.length?`\n⏳ Faltam pagar:\n`+pend.map(p=>`• ${p.name}${+p.amount!==+v.quota?' — '+brl(p.amount):''}`).join('\n'):'\n✅ Todos já pagaram!')+(ok.length?`\n\n✅ Já pagaram:\n`+ok.map(p=>`• ${p.name}`).join('\n'):'')};
+// editor de participantes (nome + valor de cada um)
+const pedHTML=()=>`<div class="ped-h mu"><span>Nome</span><span>Valor (R$)</span><span></span></div><div id="ped"></div>
+  <div class="btns" style="margin:.3rem 0"><button type="button" class="s" id="pedAdd">${ic('plus',15)} Pessoa</button><button type="button" class="s" id="pedPaste">${ic('copy',15)} Colar lista</button><button type="button" class="s hide" id="pedEq">${ic('users',15)} Dividir meta igualmente</button></div>
+  <div id="pedPB" class="hide"><textarea id="pedTA" placeholder="Uma pessoa por linha, com o valor no final. Ex.:&#10;Ana 20&#10;Bruno - 35,50&#10;Carla (usa o valor padrão)"></textarea><button type="button" class="s" id="pedImp" style="margin-top:.4rem">Adicionar à lista</button></div>
+  <div class="ped-t" id="pedT"></div>`;
+const parseLine=l=>{const m=l.match(/^(.*?)[\s:;=\-–]*(?:R\$\s*)?(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)\s*$/);
+  if(!m||!m[1].trim())return{name:l.trim(),amount:''};let v=m[2];v=v.includes(',')?v.replace(/\./g,'').replace(',','.'):v;return{name:m[1].trim(),amount:+v}};
+function pedInit(B,defSel,goalSel){
+  const box=B.querySelector('#ped'),def=()=>num(B.querySelector(defSel)?.value),goal=()=>goalSel?num(B.querySelector(goalSel)?.value):0;
+  const total=()=>{const L=[...box.children].map(r=>({n:r.children[0].value.trim(),a:num(r.children[1].value)})).filter(r=>r.n),t=r2(L.reduce((s,r)=>s+r.a,0)),g=goal(),df=r2(g-t);
+    B.querySelector('#pedT').innerHTML=`<span><b>${L.length}</b> pessoa(s)</span><span>Total: <b class="n">${brl(t)}</b>${g?` · meta ${brl(g)} · <span class="${df?'neg':'pos'}">${df>0?'falta '+brl(df):df<0?'passa '+brl(-df):'✓ fecha a meta'}</span>`:''}</span>`;
+    const eq=B.querySelector('#pedEq');eq.classList.toggle('hide',!g)};
+  const row=(n='',a='',focus)=>{const d=document.createElement('div');d.className='ped-r';
+    d.innerHTML=`<input placeholder="Nome" value="${esc(n)}" aria-label="Nome"><input type="number" step="0.01" min="0" inputmode="decimal" placeholder="${def()?def().toFixed(2).replace('.',','):'0,00'}" value="${a===''?'':a}" aria-label="Valor"><button type="button" class="ibtn d" aria-label="Remover">${ic('x',15)}</button>`;
+    d.children[2].onclick=()=>{d.remove();if(!box.children.length)row();total()};
+    d.children[0].onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();d.children[1].focus()}};
+    d.children[1].onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const nx=d.nextElementSibling;if(nx)nx.children[0].focus();else row('','',1)}};
+    d.oninput=total;box.append(d);if(focus)d.children[0].focus();return d};
+  row();row();row();
+  B.querySelector('#pedAdd').onclick=()=>row('','',1);
+  B.querySelector('#pedPaste').onclick=()=>{B.querySelector('#pedPB').classList.toggle('hide');B.querySelector('#pedTA').focus()};
+  B.querySelector('#pedImp').onclick=()=>{const t=B.querySelector('#pedTA').value;let ls=t.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+    if(ls.length===1&&!/\d/.test(ls[0]))ls=ls[0].split(/[,;]+/).map(x=>x.trim()).filter(Boolean);
+    [...box.children].forEach(r=>{if(!r.children[0].value.trim()&&!r.children[1].value)r.remove()});
+    ls.map(parseLine).forEach(p=>row(p.name,p.amount));B.querySelector('#pedTA').value='';B.querySelector('#pedPB').classList.add('hide');total()};
+  B.querySelector('#pedEq').onclick=()=>{const rs=[...box.children].filter(r=>r.children[0].value.trim());if(!rs.length)return;const a=sp(goal(),rs.length);rs.forEach((r,i)=>r.children[1].value=a[i]);total()};
+  const dI=B.querySelector(defSel);dI&&dI.addEventListener('input',()=>{[...box.children].forEach(r=>r.children[1].placeholder=def()?def().toFixed(2).replace('.',','):'0,00');total()});
+  goalSel&&B.querySelector(goalSel).addEventListener('input',total);
+  total();
+  return skip=>{const seen=new Set(skip||[]),out=[];
+    for(const r of box.children){const n=r.children[0].value.trim();if(!n)continue;const k=n.toLowerCase();
+      if(seen.has(k))return `“${n}” aparece mais de uma vez${skip&&skip.includes(k)?' (já está na vaquinha)':''}.`;seen.add(k);
+      const a=num(r.children[1].value)||def();if(!(a>0))return `Informe o valor de ${n} (ou preencha o valor padrão).`;out.push({name:n,amount:a})}
+    return out};
+}
 function vForm(v){
   const e=!!v;v=v||{};
   modal(e?'Editar vaquinha':'Nova vaquinha',`<div class="g">
     <div class="f"><label for="vt">Título</label><input id="vt" value="${esc(v.title||'')}" placeholder="Ex.: Presente da Ana, Café da equipe"></div>
     <div class="f"><label for="vd">Descrição (opcional)</label><input id="vd" value="${esc(v.desc||'')}" placeholder="O que será comprado, chave Pix etc."></div>
     <div><label for="vg">Valor total / meta (R$)</label><input id="vg" type="number" step="0.01" min="0" inputmode="decimal" value="${+v.goal||''}" placeholder="Opcional"></div>
-    <div><label for="vq">Valor por pessoa (R$)</label><input id="vq" type="number" step="0.01" min="0" inputmode="decimal" value="${+v.quota||''}" placeholder="Opcional"></div>
+    <div><label for="vq">Valor por pessoa (padrão)</label><input id="vq" type="number" step="0.01" min="0" inputmode="decimal" value="${+v.quota||''}" placeholder="Opcional"></div>
     <div><label for="vdl">Prazo</label><input id="vdl" type="date" value="${v.deadline||''}"></div>
     <div><label for="vsp">Valor já gasto (R$)</label><input id="vsp" type="number" step="0.01" min="0" inputmode="decimal" value="${+v.spent||''}" placeholder="Quanto custou a compra"></div>
-    ${e?`<div class="f cbx"><input type="checkbox" id="vapp"><label for="vapp" style="margin:0">Aplicar o valor por pessoa a quem ainda não pagou</label></div>`:`<div class="f"><label for="vp">Participantes</label><textarea id="vp" placeholder="Um nome por linha ou separados por vírgula"></textarea><div class="hint">Se informar só o valor total, ele é dividido igualmente entre os participantes.</div></div>`}
+    ${e?`<div class="f cbx"><input type="checkbox" id="vapp"><label for="vapp" style="margin:0">Aplicar o valor por pessoa a quem ainda não pagou</label></div>`:`<div class="f"><label>Participantes</label><div class="hint" style="margin:0 0 .5rem">Digite o nome e quanto cada pessoa vai contribuir. Se deixar o valor em branco, usa o “Valor por pessoa”.</div>${pedHTML()}</div>`}
   </div>`,e?'Salvar alterações':'Criar vaquinha',async B=>{
     const title=B.querySelector('#vt').value.trim(),goal=num(B.querySelector('#vg').value),quota=num(B.querySelector('#vq').value);
     if(!title)return 'Informe um título.';
     const base={title,desc:B.querySelector('#vd').value.trim(),goal,quota,deadline:B.querySelector('#vdl').value,spent:num(B.querySelector('#vsp').value)};
     if(e){await updV(v.id,d=>{Object.assign(d,base);if(B.querySelector('#vapp').checked&&quota>0)d.people.forEach(p=>{if(!p.paid)p.amount=quota})});toast('Vaquinha atualizada');return}
-    const N=names(B.querySelector('#vp').value);
-    const am=quota>0?N.map(()=>quota):goal>0&&N.length?sp(goal,N.length):N.map(()=>0);
-    if(N.length&&!(quota>0)&&!(goal>0))return 'Informe o valor total ou o valor por pessoa.';
-    const r=await addDoc(collection(db,'users',uid,'vaqs'),{...base,closed:false,created:iso(),people:N.map((name,i)=>({name,amount:am[i],paid:false,date:''}))});
+    const P=getP();if(typeof P==='string')return P;
+    const r=await addDoc(collection(db,'users',uid,'vaqs'),{...base,closed:false,created:iso(),people:P.map(p=>({...p,paid:false,date:''}))});
     openV.add(r.id);VT='open';toast('Vaquinha criada');
   });
+  if(!e)getP=pedInit($('#dlgB'),'#vq','#vg');
 }
+let getP=()=>[],getA=()=>[];
 
 function recl(){
   const fx=(t)=>S.recs.filter(r=>r.type===t&&occ(r,M)).reduce((a,r)=>a+r.amount,0);
@@ -776,10 +814,11 @@ document.addEventListener('click',async e=>{
   else if(el=g('[data-vpe]')){const[id,j]=ij(el.dataset.vpe),v=S.vaqs.find(x=>x.id===id),p=v&&v.people[j];if(!p)return;
     modal('Editar participante',`<div class="g"><div><label for="pn">Nome</label><input id="pn" value="${esc(p.name)}"></div><div><label for="pa">Valor (R$)</label><input id="pa" type="number" step="0.01" min="0" value="${p.amount}"></div></div><div class="cbx"><input type="checkbox" id="ppd" ${p.paid?'checked':''}><label for="ppd" style="margin:0">Já pagou</label></div>`,'Salvar',async B=>{const n=B.querySelector('#pn').value.trim();if(!n)return 'Informe o nome.';const pd=B.querySelector('#ppd').checked;await updV(id,d=>{const q=d.people[j];q.name=n;q.amount=num(B.querySelector('#pa').value);if(pd!==!!q.paid){q.paid=pd;q.date=pd?iso():''}})})}
   else if(el=g('[data-vadd]')){const id=el.dataset.vadd,v=S.vaqs.find(x=>x.id===id);
-    modal('Adicionar pessoas',`<label for="an">Nomes</label><textarea id="an" placeholder="Um nome por linha ou separados por vírgula"></textarea><label for="aa">Valor de cada um (R$)</label><input id="aa" type="number" step="0.01" min="0" inputmode="decimal" value="${+v.quota||''}"><div class="cbx"><input type="checkbox" id="apd"><label for="apd" style="margin:0">Já pagaram</label></div>`,'Adicionar',async B=>{
-      const ex=new Set((v.people||[]).map(p=>p.name.toLowerCase())),N=names(B.querySelector('#an').value).filter(n=>!ex.has(n.toLowerCase())),a=num(B.querySelector('#aa').value),pd=B.querySelector('#apd').checked;
-      if(!N.length)return 'Informe ao menos um nome novo.';
-      await updV(id,d=>N.forEach(name=>d.people.push({name,amount:a,paid:pd,date:pd?iso():''})));toast(`${N.length} pessoa(s) adicionada(s)`)})}
+    modal('Adicionar pessoas',`<div class="hint" style="margin:0 0 .3rem">Digite o nome e o valor de cada pessoa. Valor em branco usa o valor padrão.</div><label for="aa">Valor padrão (R$)</label><input id="aa" type="number" step="0.01" min="0" inputmode="decimal" value="${+v.quota||''}" placeholder="Opcional" style="max-width:200px"><label>Participantes</label>${pedHTML()}<div class="cbx"><input type="checkbox" id="apd"><label for="apd" style="margin:0">Já pagaram</label></div>`,'Adicionar',async B=>{
+      const P=getA((v.people||[]).map(p=>p.name.toLowerCase())),pd=B.querySelector('#apd').checked;
+      if(typeof P==='string')return P;if(!P.length)return 'Informe ao menos uma pessoa.';
+      await updV(id,d=>P.forEach(p=>d.people.push({...p,paid:pd,date:pd?iso():''})));toast(`${P.length} pessoa(s) adicionada(s)`)});
+    getA=pedInit($('#dlgB'),'#aa')}
   else if(el=g('[data-vcopy]'))await copy(vStmt(S.vaqs.find(x=>x.id===el.dataset.vcopy)));
   else if(el=g('[data-vedit]'))vForm(S.vaqs.find(x=>x.id===el.dataset.vedit));
   else if(el=g('[data-vclose]')){const id=el.dataset.vclose;await updV(id,d=>d.closed=!d.closed);toast('Vaquinha atualizada')}
